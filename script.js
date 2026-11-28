@@ -2,10 +2,18 @@ document.addEventListener('DOMContentLoaded', function () {
     const hamburger = document.querySelector('.hamburger');
     const nav = document.querySelector('nav');
 
-    if (!hamburger || !nav) return;
+    const menuPrincipal = document.getElementById('navegacion-principal');
+    if (!hamburger || !nav || !menuPrincipal) return;
+
+    const menuMovil = window.matchMedia('(max-width: 768px)');
+
+    function establecerMenu(abierto) {
+        nav.classList.toggle('nav-open', abierto);
+        hamburger.setAttribute('aria-expanded', String(abierto));
+    }
 
     hamburger.addEventListener('click', function () {
-        nav.classList.toggle('nav-open');
+        establecerMenu(!nav.classList.contains('nav-open'));
     });
 
     document.addEventListener('click', function (e) {
@@ -14,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         if (!nav.contains(e.target)) {
-            nav.classList.remove('nav-open');
+            establecerMenu(false);
         }
     });
 
@@ -28,11 +36,19 @@ document.addEventListener('DOMContentLoaded', function () {
             menu.querySelector('summary').focus();
             e.preventDefault();
         } else if (nav.classList.contains('nav-open')) {
-            nav.classList.remove('nav-open');
+            establecerMenu(false);
             hamburger.focus();
             e.preventDefault();
         }
     });
+
+    menuMovil.addEventListener('change', () => {
+        const focoEnMenu = menuPrincipal.contains(document.activeElement);
+        establecerMenu(false);
+        if (menuMovil.matches && focoEnMenu) hamburger.focus();
+        if (!menuMovil.matches && document.activeElement === hamburger) nav.querySelector('.logo').focus();
+    });
+    nav.classList.add('nav-enhanced');
 });
 
 document.addEventListener('DOMContentLoaded', function () {

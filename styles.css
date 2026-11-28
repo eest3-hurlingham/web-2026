@@ -1414,12 +1414,12 @@ nav.nav-open .hamburger span:nth-child(3) {
         min-width: 0;
     }
 
-    .hamburger {
+    nav.nav-enhanced .hamburger {
         display: flex;
     }
 
     nav > ul {
-        display: none;
+        display: flex;
         flex: 0 0 100%;
         align-items: stretch;
         flex-direction: column;
@@ -1427,6 +1427,10 @@ nav.nav-open .hamburger span:nth-child(3) {
         font-size: 14px;
         padding: 10px 0 4px;
         order: 3;
+    }
+
+    nav.nav-enhanced:not(.nav-open) > ul {
+        display: none;
     }
 
     nav.nav-open > ul {
@@ -2010,4 +2014,18 @@ nav.nav-open .hamburger span:nth-child(3) {
     overflow-x: auto;
     border-radius: 12px;
     border: 1px solid #ddd;
+}
+
+/* Navegación disponible sin JavaScript y foco perceptible con teclado. */
+@media (max-width: 768px) {
+    nav:not(.nav-enhanced) { position: static; }
+}
+
+nav :is(a, button, summary):focus-visible {
+    outline: 2px solid #193568;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hamburger span { transition: none; }
 }
