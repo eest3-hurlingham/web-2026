@@ -1565,22 +1565,33 @@ nav.nav-open .hamburger span:nth-child(3) {
         flex-direction: column;
     }
 
-    .contact-links > a,
-    .contact-links > details > .btn-preguntas {
-        width: min(100%, 15rem);
-        min-height: 48px;
-        padding: 0.45rem 0.85rem;
-        justify-content: space-between;
-        gap: 0.5rem;
-        --boton-tamano: 0.8rem;
-        line-height: 1.3;
+    .contact-box .contact-links > details {
+        width: 100%;
+        min-width: 0;
     }
 
-    .contact-links > a > .contacto-etiqueta,
-    .contact-links > details > .btn-preguntas > .contacto-etiqueta {
-        flex: 1 1 auto;
+    .contact-box .contact-links > a,
+    .contact-box .contact-links > details > .btn-preguntas {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 0.45rem;
+        align-items: center;
+        width: min(100%, 12.5rem);
+        min-height: 44px;
+        padding: 0.35rem 0.75rem;
+        gap: 0.5rem;
+        --boton-tamano: 0.8rem;
+        line-height: 1.25;
+    }
+
+    .contacto-etiqueta {
         min-width: 0;
-        text-align: center;
+        text-align: left;
+    }
+
+    .contact-box .contact-links > a::after,
+    .contact-box .contact-links > details > .btn-preguntas::after {
+        width: 0.45rem;
+        justify-self: end;
     }
 
     .contacto-etiqueta small {
