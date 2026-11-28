@@ -81,7 +81,7 @@
     <h1>E.E.S.T N°3 Víctor Mercante</h1>
     <p>"No solo solucionamos problemas, creamos el futuro digital."</p>
     </div>
-    <div class="hero-tecnologia" aria-hidden="true">
+    <div class="hero-tecnologia" id="hero-animacion" aria-hidden="true">
         <svg viewBox="0 0 520 430" focusable="false" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <linearGradient id="pantalla-tech" x2="1" y2="1">
@@ -127,6 +127,7 @@
             </g>
         </svg>
     </div>
+    <button type="button" class="control-movimiento control-movimiento--hero" aria-controls="hero-animacion" aria-label="Pausar animación" data-pausado="false" hidden><span aria-hidden="true"></span></button>
 </div>
 
 <section id="avisos" aria-labelledby="avisos-titulo">
@@ -352,6 +353,7 @@
     <h2>Conocé a Nuestro Equipo</h2>
     <p class="subtitulo">Nuestro equipo de conducción, junto a un amplio cuerpo de profesionales, afronta los desafíos de una industria en constante cambio.</p>
     <div class="carrusel">
+        <button type="button" class="control-movimiento control-movimiento--equipo" aria-controls="equipo-paneles" aria-label="Pausar carrusel" data-pausado="false" hidden><span aria-hidden="true"></span></button>
         <div class="carrusel-inner" id="equipo-paneles" role="region" aria-label="Autoridades de la escuela">
             <div class="carrusel-item">
                 <img src="images/Carolina.jpeg" alt="Carolina Monzón" class="equipo-foto--carolina">

@@ -1763,12 +1763,12 @@ nav.nav-open .hamburger span:nth-child(3) {
 .hero-tecnologia svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero-tecnologia svg { animation: tech-ciclo 5s linear infinite; }
-    .tech-monitor { transform-origin: 260px 375px; animation: tech-aparecer 5s cubic-bezier(.22,1,.36,1) infinite; }
-    .tech-circuitos path { stroke-dasharray: 1; animation: tech-trazar 5s ease infinite; }
-    .tech-nodos { animation: tech-encender 5s ease infinite; }
-    .tech-codigo path { stroke-dasharray: 1; animation: tech-codigo 5s ease infinite; }
-    .tech-chip { transform-origin: 310px 205px; animation: tech-pulso 5s ease infinite; }
+    .hero-tecnologia[data-animacion] svg { animation: tech-ciclo 5s linear infinite; }
+    .hero-tecnologia[data-animacion] .tech-monitor { transform-origin: 260px 375px; animation: tech-aparecer 5s cubic-bezier(.22,1,.36,1) infinite; }
+    .hero-tecnologia[data-animacion] .tech-circuitos path { stroke-dasharray: 1; animation: tech-trazar 5s ease infinite; }
+    .hero-tecnologia[data-animacion] .tech-nodos { animation: tech-encender 5s ease infinite; }
+    .hero-tecnologia[data-animacion] .tech-codigo path { stroke-dasharray: 1; animation: tech-codigo 5s ease infinite; }
+    .hero-tecnologia[data-animacion] .tech-chip { transform-origin: 310px 205px; animation: tech-pulso 5s ease infinite; }
 
     @keyframes tech-ciclo {
         0%, 90% { opacity: 1; }
@@ -2029,3 +2029,41 @@ nav :is(a, button, summary):focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .hamburger span { transition: none; }
 }
+
+/* Controles de pausa: mismos iconos y dimensiones en ambos componentes. */
+.hero--ilustrada, #integracion .carrusel { position: relative; }
+.control-movimiento {
+    position: absolute;
+    z-index: 1;
+    right: 8px;
+    top: 8px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid rgba(25, 53, 104, .55);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .8);
+    color: #193568;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+.control-movimiento[hidden] { display: none; }
+.control-movimiento--hero { top: auto; bottom: 12px; right: 12px; }
+.control-movimiento--equipo { top: -28px; right: 0; }
+.control-movimiento span {
+    width: 10px;
+    height: 12px;
+    border-inline: 3px solid currentColor;
+}
+.control-movimiento[data-pausado="true"] span {
+    width: 0;
+    height: 0;
+    border: 0;
+    border-block: 6px solid transparent;
+    border-left: 10px solid currentColor;
+    margin-left: 2px;
+}
+.control-movimiento:focus-visible { outline: 2px solid #193568; outline-offset: 3px; box-shadow: 0 0 0 3px white; }
+.control-movimiento:hover { background: rgba(255, 255, 255, .95); }
+.hero-tecnologia[data-pausado="true"] :is(svg, g, path) { animation-play-state: paused; }

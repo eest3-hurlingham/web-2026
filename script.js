@@ -54,6 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
     const equipo = document.querySelector('#integracion .carrusel-inner');
     if (!equipo) return;
+    const control = document.querySelector('.control-movimiento--equipo');
+    let pausaManual = false;
 
     const movil = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
     const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,7 +94,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function actualizarAnimacion() {
         window.cancelAnimationFrame(cuadro);
         tiempoAnterior = undefined;
-        if (movil.matches || movimientoReducido.matches || document.hidden ||
+        if (control) {
+            control.hidden = movil.matches || movimientoReducido.matches;
+            control.dataset.pausado = String(pausaManual);
+            control.setAttribute('aria-label', pausaManual ? 'Reproducir carrusel' : 'Pausar carrusel');
+        }
+        if (pausaManual || movil.matches || movimientoReducido.matches || document.hidden ||
             arrastre || equipo.matches(':hover, :focus-within')) return;
         posicion = equipo.scrollLeft;
         cuadro = window.requestAnimationFrame(animar);
@@ -153,6 +160,10 @@ document.addEventListener('DOMContentLoaded', function () {
         actualizarAnimacion();
     });
 
+    control?.addEventListener('click', () => {
+        pausaManual = !pausaManual;
+        actualizarAnimacion();
+    });
     equipo.addEventListener('mouseenter', actualizarAnimacion);
     equipo.addEventListener('mouseleave', actualizarAnimacion);
     equipo.addEventListener('focusin', actualizarAnimacion);
@@ -349,4 +360,26 @@ document.addEventListener('DOMContentLoaded', function () {
         animaciones.forEach((animacion) => animacion.cancel());
         animaciones.clear();
     });
+});
+
+/* La ilustración parte estática; solo se anima si su control está disponible. */
+document.addEventListener('DOMContentLoaded', function () {
+    const ilustracion = document.getElementById('hero-animacion');
+    const control = document.querySelector('.control-movimiento--hero');
+    if (!ilustracion || !control) return;
+    const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pausaManual = false;
+    function actualizar() {
+        control.hidden = movimientoReducido.matches;
+        ilustracion.toggleAttribute('data-animacion', !movimientoReducido.matches);
+        ilustracion.dataset.pausado = String(pausaManual);
+        control.dataset.pausado = String(pausaManual);
+        control.setAttribute('aria-label', pausaManual ? 'Reproducir animación' : 'Pausar animación');
+    }
+    control.addEventListener('click', () => {
+        pausaManual = !pausaManual;
+        actualizar();
+    });
+    movimientoReducido.addEventListener('change', actualizar);
+    actualizar();
 });
