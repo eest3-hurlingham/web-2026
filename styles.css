@@ -1563,6 +1563,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 
     .contact-links {
         flex-direction: column;
+        gap: 8px;
     }
 
     .contact-box .contact-links > details {
@@ -1575,10 +1576,10 @@ nav.nav-open .hamburger span:nth-child(3) {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 0.45rem;
         align-items: center;
-        width: min(100%, 12.5rem);
+        width: min(100%, 10.5rem);
         min-height: 44px;
-        padding: 0.35rem 0.75rem;
-        gap: 0.5rem;
+        padding: 0.25rem 0.5rem;
+        gap: 0.35rem;
         --boton-tamano: 0.8rem;
         line-height: 1.25;
     }
