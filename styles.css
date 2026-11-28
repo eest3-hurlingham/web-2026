@@ -229,7 +229,7 @@ h2:not(.competencias-titulo) {
 /* ── SERVICES GRID ── */
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: 1fr;
     gap: 30px;
     margin-top: 40px;
 }
@@ -869,7 +869,7 @@ details.flotante[open] > summary::after,
 /* ── HISTORIA ── */
 .historia {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr;
     gap: var(--espacio-20);
     margin-top: 30px;
 }
@@ -1141,7 +1141,7 @@ details.flotante[open] > summary::after,
 
 .descargas-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: 1fr;
     gap: var(--espacio-24);
 }
 
@@ -1196,7 +1196,7 @@ details.flotante[open] > summary::after,
 /* ── PRÁCTICAS ── */
 .practicas-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr;
     gap: 28px;
     margin-top: 36px;
 }
@@ -1277,7 +1277,7 @@ footer {
     background: rgba(44, 90, 140, 0.92);
     color: white;
     text-align: center;
-    padding: 50px 20px;
+    padding: 36px 16px;
     margin-top: 80px;
     font-size: 16px;
 }
@@ -1395,7 +1395,7 @@ footer p {
 /* ── MAPA ── */
 .mapa {
     width: 100%;
-    height: 380px;
+    height: 280px;
     border: 0;
     border-radius: var(--radio-16);
     margin-top: 24px;
@@ -1459,6 +1459,12 @@ nav.nav-open .hamburger span:nth-child(3) {
 /* ── RESPONSIVE ── */
 @media not all and (max-width: 768px) {
     nav { padding: 14px 50px; }
+    .services-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .practicas-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .descargas-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .historia { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .mapa { height: 380px; }
+    footer { padding: 50px 20px; }
 }
 
 @media (max-width: 900px) {
@@ -1548,22 +1554,6 @@ nav.nav-open .hamburger span:nth-child(3) {
         font-size: 24px;
     }
 
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .practicas-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .descargas-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .historia {
-        grid-template-columns: 1fr;
-    }
-
     .carrusel-item img,
     .equipo-iniciales {
         width: 130px;
@@ -1608,14 +1598,6 @@ nav.nav-open .hamburger span:nth-child(3) {
         display: block;
         font-size: 0.85em;
         font-weight: 500;
-    }
-
-    .mapa {
-        height: 280px;
-    }
-
-    footer {
-        padding: 36px 16px;
     }
 
     footer details {
