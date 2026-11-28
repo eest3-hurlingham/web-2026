@@ -2056,7 +2056,7 @@ button.control-movimiento {
 }
 button.control-movimiento[hidden] { display: none; }
 .control-movimiento--hero { top: auto; bottom: 12px; right: 12px; }
-.control-movimiento--equipo { top: 4px; right: 4px; }
+.control-movimiento--equipo { top: auto; bottom: 12px; right: 12px; }
 .carrusel-inner--reproduciendo { scroll-snap-type: none; }
 .control-movimiento span {
     width: 10px;
