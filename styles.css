@@ -2032,25 +2032,32 @@ nav :is(a, button, summary):focus-visible {
 
 /* Controles de pausa: mismos iconos y dimensiones en ambos componentes. */
 .hero--ilustrada, #integracion .carrusel { position: relative; }
-.control-movimiento {
+button.control-movimiento {
     position: absolute;
     z-index: 1;
     right: 8px;
     top: 8px;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    margin: 0;
     padding: 0;
-    border: 1px solid rgba(25, 53, 104, .55);
+    border: 1px solid rgb(255 255 255 / 65%);
     border-radius: 50%;
-    background: rgba(255, 255, 255, .8);
-    color: #193568;
+    background: rgb(9 23 45 / 76%);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgb(25 53 104 / 12%);
+    appearance: none;
     display: grid;
     place-items: center;
     cursor: pointer;
 }
-.control-movimiento[hidden] { display: none; }
+button.control-movimiento[hidden] { display: none; }
 .control-movimiento--hero { top: auto; bottom: 12px; right: 12px; }
-.control-movimiento--equipo { top: -28px; right: 0; }
+.control-movimiento--equipo { top: 4px; right: 4px; }
+.carrusel-inner--reproduciendo { scroll-snap-type: none; }
 .control-movimiento span {
     width: 10px;
     height: 12px;
@@ -2065,5 +2072,5 @@ nav :is(a, button, summary):focus-visible {
     margin-left: 2px;
 }
 .control-movimiento:focus-visible { outline: 2px solid #193568; outline-offset: 3px; box-shadow: 0 0 0 3px white; }
-.control-movimiento:hover { background: rgba(255, 255, 255, .95); }
-.hero-tecnologia[data-pausado="true"] :is(svg, g, path) { animation-play-state: paused; }
+button.control-movimiento:hover { background: rgb(25 53 104 / 92%); transform: none; }
+.hero-tecnologia[data-animacion][data-pausado="true"] :is(svg, g, path) { animation-play-state: paused; }

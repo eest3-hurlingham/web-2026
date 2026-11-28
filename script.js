@@ -55,9 +55,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const equipo = document.querySelector('#integracion .carrusel-inner');
     if (!equipo) return;
     const control = document.querySelector('.control-movimiento--equipo');
-    let pausaManual = false;
-
     const movil = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
+    // En pantallas táctiles se conserva el desplazamiento manual por defecto.
+    let pausaManual = movil.matches;
     const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fichas = [...equipo.children];
     const copiarFicha = (ficha) => {
@@ -94,13 +94,15 @@ document.addEventListener('DOMContentLoaded', function () {
     function actualizarAnimacion() {
         window.cancelAnimationFrame(cuadro);
         tiempoAnterior = undefined;
+        equipo.classList.remove('carrusel-inner--reproduciendo');
         if (control) {
-            control.hidden = movil.matches || movimientoReducido.matches;
+            control.hidden = movimientoReducido.matches;
             control.dataset.pausado = String(pausaManual);
             control.setAttribute('aria-label', pausaManual ? 'Reproducir carrusel' : 'Pausar carrusel');
         }
-        if (pausaManual || movil.matches || movimientoReducido.matches || document.hidden ||
-            arrastre || equipo.matches(':hover, :focus-within')) return;
+        if (pausaManual || movimientoReducido.matches || document.hidden ||
+            arrastre || equipo.matches(':focus-within') || (!movil.matches && equipo.matches(':hover'))) return;
+        equipo.classList.add('carrusel-inner--reproduciendo');
         posicion = equipo.scrollLeft;
         cuadro = window.requestAnimationFrame(animar);
     }
@@ -139,7 +141,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     equipo.addEventListener('pointerdown', (evento) => {
-        if (movil.matches || evento.pointerType !== 'mouse' || evento.button !== 0 || arrastre) return;
+        if (movil.matches) {
+            pausaManual = true;
+            actualizarAnimacion();
+            return;
+        }
+        if (evento.pointerType !== 'mouse' || evento.button !== 0 || arrastre) return;
         evento.preventDefault();
         arrastre = { id: evento.pointerId, x: evento.clientX };
         posicion = equipo.scrollLeft;
@@ -170,7 +177,10 @@ document.addEventListener('DOMContentLoaded', function () {
     equipo.addEventListener('focusout', () => window.requestAnimationFrame(actualizarAnimacion));
     document.addEventListener('visibilitychange', actualizarAnimacion);
     movimientoReducido.addEventListener('change', actualizarAnimacion);
-    movil.addEventListener('change', ajustarEquipo);
+    movil.addEventListener('change', () => {
+        pausaManual = movil.matches;
+        ajustarEquipo();
+    });
     ajustarEquipo();
 });
 
