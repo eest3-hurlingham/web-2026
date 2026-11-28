@@ -1,6 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
 
+/* Variables de la identidad visual existente. No alteran los valores. */
+:root {
+    --color-azul-profundo: #193568;
+    --color-azul-titulos: #5492b3;
+    --color-azul-intermedio: #285f95;
+    --color-azul-claro: #edf5fb;
+    --color-identidad: #5d6fbf;
+    --color-borde-claro: #e0eef7;
+    --color-boton-translucido: rgb(9 23 45 / 76%);
+    --color-borde-boton: rgb(255 255 255 / 65%);
+    --color-boton-hover: rgb(25 53 104 / 92%);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -31,7 +44,7 @@ nav {
 nav .logo {
     font-size: 20px;
     font-weight: 700;
-    color: #5d6fbf;
+    color: var(--color-identidad);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -46,7 +59,7 @@ nav .logo img {
 
 .nav-logo-icon {
     font-size: 28px;
-    color: #5d6fbf;
+    color: var(--color-identidad);
 }
 
 nav ul {
@@ -180,7 +193,7 @@ section {
 h2:not(.competencias-titulo) {
     text-align: center;
     font-size: 34px;
-    color: #5492b3;
+    color: var(--color-azul-titulos);
     margin-top: 0;
 }
 
@@ -232,7 +245,7 @@ h2:not(.competencias-titulo) {
 #avisos {
     padding: clamp(1.25rem, 4vw, 3rem);
     scroll-margin-top: 6rem;
-    background: linear-gradient(145deg, #193568, #285f95);
+    background: linear-gradient(145deg, var(--color-azul-profundo), var(--color-azul-intermedio));
     color: white;
 }
 
@@ -277,7 +290,7 @@ h2:not(.competencias-titulo) {
 
 .aviso h3 {
     margin: 0;
-    color: #193568;
+    color: var(--color-azul-profundo);
     font-size: clamp(1.4rem, 3vw, 2.2rem);
     line-height: 1.2;
 }
@@ -289,7 +302,7 @@ h2:not(.competencias-titulo) {
     align-items: start;
     min-height: clamp(21rem, 38vw, 28rem);
     overflow: hidden;
-    background: #193568;
+    background: var(--color-azul-profundo);
     color: #fff;
 }
 
@@ -339,9 +352,9 @@ h2:not(.competencias-titulo) {
     max-width: 100%;
     min-height: 44px;
     padding: 0.45rem 0.95rem;
-    border: 1px solid rgb(255 255 255 / 65%);
+    border: 1px solid var(--color-borde-boton);
     border-radius: 999px;
-    background: rgb(9 23 45 / 76%);
+    background: var(--color-boton-translucido);
     color: #fff;
     font-family: inherit;
     font-size: var(--boton-tamano, 0.875rem);
@@ -389,7 +402,7 @@ details.flotante[open] > summary::after,
     .flotante-menu > a
 ):hover,
 .card-descarga:hover .btn-dl {
-    background: rgb(25 53 104 / 92%);
+    background: var(--color-boton-hover);
     border-color: #fff;
 }
 
@@ -402,7 +415,7 @@ details.flotante[open] > summary::after,
     details.flotante > summary,
     .flotante-menu > a
 ):focus-visible {
-    outline: 2px solid var(--boton-foco, #285f95);
+    outline: 2px solid var(--boton-foco, var(--color-azul-intermedio));
     outline-offset: 3px;
 }
 
@@ -429,9 +442,9 @@ details.flotante[open] > summary::after,
 
 .aviso-datos > div {
     padding: 0.65rem 0.85rem;
-    border-left: 3px solid #5492b3;
+    border-left: 3px solid var(--color-azul-titulos);
     border-radius: 0 10px 10px 0;
-    background: #edf5fb;
+    background: var(--color-azul-claro);
 }
 
 .aviso-datos .aviso-sede {
@@ -439,7 +452,7 @@ details.flotante[open] > summary::after,
 }
 
 .aviso-datos dt {
-    color: #285f95;
+    color: var(--color-azul-intermedio);
     font-size: 0.8rem;
     font-weight: 600;
 }
@@ -641,7 +654,7 @@ details.flotante[open] > summary::after,
     min-height: 13rem;
     padding: clamp(1rem, 3vw, 2rem);
     border-radius: 22px;
-    background: #193568;
+    background: var(--color-azul-profundo);
     color: white;
     text-decoration: none;
     box-shadow: 0 8px 25px rgb(19 43 75 / 18%);
@@ -775,18 +788,18 @@ details.flotante[open] > summary::after,
     display: block;
     border-radius: 14px;
     overflow: hidden;
-    background: #edf5fb;
+    background: var(--color-azul-claro);
 }
 
 .galeria-cubierta:focus-visible,
 .galeria-destacada a:focus-visible,
 .galeria-fotos a:focus-visible {
-    outline: 3px solid #285f95;
+    outline: 3px solid var(--color-azul-intermedio);
     outline-offset: 3px;
 }
 
 .galeria-fotos a[aria-current="true"] {
-    outline: 3px solid #285f95;
+    outline: 3px solid var(--color-azul-intermedio);
     outline-offset: 2px;
 }
 
@@ -812,7 +825,7 @@ details.flotante[open] > summary::after,
 .tabla-areas td:first-child {
     width: 36px;
     font-weight: 700;
-    color: #5492b3;
+    color: var(--color-azul-titulos);
 }
 
 .tabla-areas tr:hover td {
@@ -853,7 +866,7 @@ details.flotante[open] > summary::after,
 }
 
 .tabla-curricular thead tr:first-child {
-    background: #5492b3;
+    background: var(--color-azul-titulos);
     color: white;
 }
 
@@ -898,7 +911,7 @@ details.flotante[open] > summary::after,
 }
 
 .tabla-mesas thead tr {
-    background: #5492b3;
+    background: var(--color-azul-titulos);
     color: white;
 }
 
@@ -998,7 +1011,7 @@ details.flotante[open] > summary::after,
 }
 
 .carrusel-inner:focus-visible {
-    outline: 2px solid #193568;
+    outline: 2px solid var(--color-azul-profundo);
     outline-offset: -2px;
 }
 
@@ -1024,14 +1037,14 @@ details.flotante[open] > summary::after,
     display: inline-grid;
     place-items: center;
     vertical-align: baseline;
-    background: #edf5fb;
-    color: #193568;
+    background: var(--color-azul-claro);
+    color: var(--color-azul-profundo);
     font-size: 2.5rem;
     font-weight: 600;
 }
 
 .carrusel-item h3 {
-    color: #5492b3;
+    color: var(--color-azul-titulos);
     margin: 12px 0 4px;
     font-size: 17px;
 }
@@ -1047,7 +1060,7 @@ details.flotante[open] > summary::after,
     background: #f7fbff;
     padding: 30px;
     border-radius: 18px;
-    border-left: 6px solid #5492b3;
+    border-left: 6px solid var(--color-azul-titulos);
 }
 
 .contact-box p {
@@ -1056,7 +1069,7 @@ details.flotante[open] > summary::after,
 }
 
 .contact-email {
-    color: #193568;
+    color: var(--color-azul-profundo);
     overflow-wrap: anywhere;
 }
 
@@ -1075,7 +1088,7 @@ details.flotante[open] > summary::after,
     margin: 40px 0 20px;
     font-size: 18px;
     font-weight: 600;
-    color: #5492b3;
+    color: var(--color-azul-titulos);
 }
 
 .año-titulo::before {
@@ -1101,7 +1114,7 @@ details.flotante[open] > summary::after,
 .card-descarga {
     background: white;
     border-radius: 18px;
-    border: 2px solid #e0eef7;
+    border: 2px solid var(--color-borde-claro);
     padding: 28px 24px;
     text-decoration: none;
     color: #333;
@@ -1157,7 +1170,7 @@ details.flotante[open] > summary::after,
 .practica-card {
     background: white;
     border-radius: 18px;
-    border: 2px solid #e0eef7;
+    border: 2px solid var(--color-borde-claro);
     padding: 30px 24px;
     text-align: center;
     transition: 0.3s;
@@ -1167,7 +1180,7 @@ details.flotante[open] > summary::after,
 .practica-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 30px rgba(80, 175, 204, 0.2);
-    border-color: #5492b3;
+    border-color: var(--color-azul-titulos);
 }
 
 .practica-card .icono {
@@ -1176,7 +1189,7 @@ details.flotante[open] > summary::after,
 }
 
 .practica-card h3 {
-    color: #5492b3;
+    color: var(--color-azul-titulos);
     margin: 0 0 10px;
     font-size: 18px;
 }
@@ -1383,7 +1396,7 @@ footer p {
     display: block;
     width: 26px;
     height: 3px;
-    background: #5d6fbf;
+    background: var(--color-identidad);
     border-radius: 3px;
     transition: transform 0.3s, opacity 0.3s;
 }
@@ -1458,7 +1471,7 @@ nav.nav-open .hamburger span:nth-child(3) {
         position: static;
         min-width: 0;
         box-shadow: none;
-        border-left: 3px solid #e0eef7;
+        border-left: 3px solid var(--color-borde-claro);
         border-radius: 0;
         padding: 4px 0 4px 14px;
         margin-top: 4px;
@@ -1586,7 +1599,7 @@ nav.nav-open .hamburger span:nth-child(3) {
         overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory;
         scrollbar-width: thin;
-        scrollbar-color: #c8e6fa #193568;
+        scrollbar-color: #c8e6fa var(--color-azul-profundo);
     }
 
     .avisos-paneles[data-carrusel] > .aviso {
@@ -1665,7 +1678,7 @@ nav.nav-open .hamburger span:nth-child(3) {
         overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory;
         scrollbar-width: thin;
-        scrollbar-color: #54749a #edf5fb;
+        scrollbar-color: #54749a var(--color-azul-claro);
     }
 
     .carrusel-item {
@@ -1825,7 +1838,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 }
 .curricula-cabecera {
     padding: 22px 24px;
-    background: #193568;
+    background: var(--color-azul-profundo);
     color: #fff;
 }
 .curricula-cabecera h3 { margin: 0 0 6px; font-size: 26px; }
@@ -1845,7 +1858,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 }
 .curricula-materias thead { color: #43617c; background: #f7fafc; font-size: 12px; }
 .curricula-materias thead th:last-child { width: 66px; text-align: right; }
-.curricula-materias td { text-align: right; color: #193568; font-variant-numeric: tabular-nums; }
+.curricula-materias td { text-align: right; color: var(--color-azul-profundo); font-variant-numeric: tabular-nums; }
 .curricula-materias th[scope="row"] { font-weight: 400; }
 .curricula-materias .curricula-grupo th {
     padding-top: 14px;
@@ -1913,7 +1926,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 
 .expo-encabezado h1 {
     margin: 0;
-    color: #193568;
+    color: var(--color-azul-profundo);
     font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 1.15;
 }
@@ -1961,7 +1974,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 
 .expo-galeria h2 {
     margin-bottom: 1rem;
-    color: #193568;
+    color: var(--color-azul-profundo);
 }
 
 .expo-fotos {
@@ -1996,7 +2009,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 .expo-seccion h2 {
     max-width: 44rem;
     margin: 0 auto 0.75rem;
-    color: #193568;
+    color: var(--color-azul-profundo);
     text-align: left;
     font-size: clamp(1.35rem, 3vw, 2rem);
 }
@@ -2029,7 +2042,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 }
 
 nav :is(a, button, summary):focus-visible {
-    outline: 2px solid #193568;
+    outline: 2px solid var(--color-azul-profundo);
     outline-offset: 3px;
 }
 
@@ -2050,9 +2063,9 @@ button.control-movimiento {
     min-height: 36px;
     margin: 0;
     padding: 0;
-    border: 1px solid rgb(255 255 255 / 65%);
+    border: 1px solid var(--color-borde-boton);
     border-radius: 50%;
-    background: rgb(9 23 45 / 76%);
+    background: var(--color-boton-translucido);
     color: #fff;
     backdrop-filter: blur(8px);
     box-shadow: 0 2px 8px rgb(25 53 104 / 12%);
@@ -2078,6 +2091,6 @@ button.control-movimiento--equipo { top: auto; bottom: 12px; right: 12px; }
     border-left: 10px solid currentColor;
     margin-left: 2px;
 }
-.control-movimiento:focus-visible { outline: 2px solid #193568; outline-offset: 3px; box-shadow: 0 0 0 3px white; }
-button.control-movimiento:hover { background: rgb(25 53 104 / 92%); transform: none; }
+.control-movimiento:focus-visible { outline: 2px solid var(--color-azul-profundo); outline-offset: 3px; box-shadow: 0 0 0 3px white; }
+button.control-movimiento:hover { background: var(--color-boton-hover); transform: none; }
 .hero-tecnologia[data-animacion][data-pausado="true"] :is(svg, g, path) { animation-play-state: paused; }
