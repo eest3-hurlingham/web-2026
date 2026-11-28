@@ -177,7 +177,7 @@ section {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
 }
 
-h2 {
+h2:not(.competencias-titulo) {
     text-align: center;
     font-size: 34px;
     color: #5492b3;
@@ -213,10 +213,15 @@ h2 {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
-.service-card h3 {
+.service-card h3,
+.service-card .competencias-titulo {
     color: white;
     font-size: 21px;
     margin-bottom: 10px;
+}
+
+.service-card .competencias-titulo {
+    margin-top: 1em;
 }
 
 .service-card p {
@@ -1478,7 +1483,7 @@ nav.nav-open .hamburger span:nth-child(3) {
         border-radius: 16px;
     }
 
-    h2 {
+    h2:not(.competencias-titulo) {
         font-size: 24px;
     }
 
