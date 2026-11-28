@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
 
 /*
  * Organización de estilos
@@ -1337,6 +1336,14 @@ footer p {
     transition: transform 0.3s, box-shadow 0.3s;
     background: rgba(255, 255, 255, 0.15);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.footer-social img {
+    display: block;
+    width: auto;
+    height: 1em;
+    max-width: none;
+    flex: none;
 }
 
 .footer-social a:hover {
