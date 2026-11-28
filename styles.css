@@ -1344,6 +1344,15 @@ footer p {
     width: fit-content;
 }
 
+.contacto-icono {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.25em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
 .btn-preguntas::-webkit-details-marker {
     display: none;
 }
