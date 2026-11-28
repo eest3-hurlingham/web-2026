@@ -64,7 +64,9 @@ nav {
 }
 
 nav .logo {
-    font-size: 20px;
+    font-size: 13px;
+    flex: 1;
+    min-width: 0;
     font-weight: 700;
     color: var(--color-identidad);
     display: flex;
@@ -74,7 +76,7 @@ nav .logo {
 }
 
 nav .logo img {
-    height: 44px;
+    height: 32px;
     border-radius: var(--radio-8);
     object-fit: cover;
 }
@@ -87,7 +89,8 @@ nav .logo img {
 nav ul {
     list-style: none;
     display: flex;
-    gap: 18px;
+    gap: var(--espacio-10);
+    font-size: 14px;
     margin: 0;
     padding: 0;
     align-items: center;
@@ -1460,6 +1463,8 @@ nav.nav-open .hamburger span:nth-child(3) {
 
 /* ── RESPONSIVE ── */
 @media not all and (max-width: 480px) {
+    nav .logo { font-size: 15px; }
+    nav .logo img { height: 44px; }
     .hero h1 { font-size: 26px; }
     .galeria-fotos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 0.85rem; }
     .galeria-destacada img { height: clamp(16rem, 56vw, 35rem); }
@@ -1467,6 +1472,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 
 @media not all and (max-width: 768px) {
     nav { padding: 14px 50px; }
+    nav .logo { font-size: 20px; flex: 0 1 auto; min-width: auto; }
     .hero { padding: 140px 20px; }
     .hero h1 { font-size: 46px; }
     .hero p { font-size: 20px; }
@@ -1484,20 +1490,14 @@ nav.nav-open .hamburger span:nth-child(3) {
     .form-preguntas { min-width: 300px; width: auto; }
 }
 
-@media (max-width: 900px) {
+@media not all and (max-width: 900px) {
     nav ul {
-        gap: var(--espacio-10);
-        font-size: 14px;
+        gap: 18px;
+        font-size: inherit;
     }
 }
 
 @media (max-width: 768px) {
-    nav .logo {
-        font-size: 15px;
-        flex: 1;
-        min-width: 0;
-    }
-
     nav.nav-enhanced .hamburger {
         display: flex;
     }
@@ -1733,14 +1733,6 @@ nav.nav-open .hamburger span:nth-child(3) {
 @media (max-width: 480px) {
     .carrusel-item {
         flex-basis: 86%;
-    }
-
-    nav .logo img {
-        height: 32px;
-    }
-
-    nav .logo {
-        font-size: 13px;
     }
 
     .footer-social a {
