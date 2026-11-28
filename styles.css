@@ -611,6 +611,13 @@ details.flotante[open] > summary::after,
         grid-template-columns: 1fr;
     }
 
+    .aviso--expo .aviso-expo-enlace {
+        --boton-tamano: 0.8rem;
+        padding: 0.35rem 0.75rem;
+        gap: 0.45rem;
+        line-height: 1.25;
+    }
+
 }
 
 /* ── GALERÍA ESCOLAR ── */
