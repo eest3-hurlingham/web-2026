@@ -203,18 +203,18 @@ nav details ul li a:hover {
 
 /* ── SECCIONES ── */
 section {
-    width: 90%;
+    width: 95%;
     max-width: 1100px;
     background: white;
-    margin: 60px auto;
-    padding: 50px 60px;
-    border-radius: 25px;
+    margin: 24px auto;
+    padding: 28px 18px;
+    border-radius: var(--radio-16);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
 }
 
 h2:not(.competencias-titulo) {
     text-align: center;
-    font-size: 34px;
+    font-size: 24px;
     color: var(--color-azul-titulos);
     margin-top: 0;
 }
@@ -896,7 +896,7 @@ details.flotante[open] > summary::after,
     width: 100%;
     border-collapse: collapse;
     text-align: center;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .tabla-curricular thead tr:first-child {
@@ -941,7 +941,7 @@ details.flotante[open] > summary::after,
     width: 100%;
     border-collapse: collapse;
     margin-top: 30px;
-    font-size: 15px;
+    font-size: 13px;
 }
 
 .tabla-mesas thead tr {
@@ -1303,7 +1303,7 @@ footer p {
 .footer-social {
     display: flex;
     justify-content: center;
-    gap: var(--espacio-14);
+    gap: var(--espacio-10);
     margin-top: 20px;
     flex-wrap: wrap;
 }
@@ -1362,7 +1362,8 @@ footer p {
     border-radius: var(--radio-14);
     padding: 24px;
     margin-top: 12px;
-    min-width: 300px;
+    min-width: unset;
+    width: 100%;
     text-align: left;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
@@ -1465,6 +1466,12 @@ nav.nav-open .hamburger span:nth-child(3) {
     .historia { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .mapa { height: 380px; }
     footer { padding: 50px 20px; }
+    section { width: 90%; padding: 50px 60px; margin: 60px auto; border-radius: 25px; }
+    h2:not(.competencias-titulo) { font-size: 34px; }
+    .tabla-curricular { font-size: 14px; }
+    .tabla-mesas { font-size: 15px; }
+    .footer-social { gap: var(--espacio-14); }
+    .form-preguntas { min-width: 300px; width: auto; }
 }
 
 @media (max-width: 900px) {
@@ -1543,17 +1550,6 @@ nav.nav-open .hamburger span:nth-child(3) {
         font-size: 15px;
     }
 
-    section {
-        width: 95%;
-        padding: 28px 18px;
-        margin: 24px auto;
-        border-radius: var(--radio-16);
-    }
-
-    h2:not(.competencias-titulo) {
-        font-size: 24px;
-    }
-
     .carrusel-item img,
     .equipo-iniciales {
         width: 130px;
@@ -1602,23 +1598,6 @@ nav.nav-open .hamburger span:nth-child(3) {
 
     footer details {
         width: 90%;
-    }
-
-    .form-preguntas {
-        min-width: unset;
-        width: 100%;
-    }
-
-    .footer-social {
-        gap: var(--espacio-10);
-    }
-
-    .tabla-curricular {
-        font-size: 12px;
-    }
-
-    .tabla-mesas {
-        font-size: 13px;
     }
 
     .tabla-mesas thead th,
