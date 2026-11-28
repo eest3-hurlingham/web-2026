@@ -654,8 +654,15 @@ details.flotante[open] > summary::after,
         text-align: center;
     }
 
+    .aviso-expo-etiqueta {
+        display: block;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
     .aviso-expo-etiqueta > span {
         display: block;
+        white-space: nowrap;
     }
 
 }
