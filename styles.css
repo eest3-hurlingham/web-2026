@@ -1565,6 +1565,30 @@ nav.nav-open .hamburger span:nth-child(3) {
         flex-direction: column;
     }
 
+    .contact-links > a,
+    .contact-links > details > .btn-preguntas {
+        width: min(100%, 15rem);
+        min-height: 48px;
+        padding: 0.45rem 0.85rem;
+        justify-content: space-between;
+        gap: 0.5rem;
+        --boton-tamano: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .contact-links > a > .contacto-etiqueta,
+    .contact-links > details > .btn-preguntas > .contacto-etiqueta {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: center;
+    }
+
+    .contacto-etiqueta small {
+        display: block;
+        font-size: 0.85em;
+        font-weight: 500;
+    }
+
     .mapa {
         height: 280px;
     }
