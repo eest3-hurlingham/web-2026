@@ -229,7 +229,7 @@ h2:not(.competencias-titulo) {
     margin-bottom: 20px;
 }
 
-/* ── SERVICES GRID ── */
+/* ── ÁREAS DE COMPETENCIA ── */
 .services-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -267,6 +267,7 @@ h2:not(.competencias-titulo) {
     margin: 0;
 }
 
+/* ── AVISOS Y CARRUSEL DE PORTADA ── */
 #avisos {
     padding: clamp(1.25rem, 4vw, 3rem);
     scroll-margin-top: 6rem;
@@ -1061,8 +1062,8 @@ details.flotante[open] > summary::after,
 
 .carrusel-item img,
 .equipo-iniciales {
-    width: 170px;
-    height: 170px;
+    width: 130px;
+    height: 130px;
     border-radius: var(--radio-circular);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
@@ -1462,6 +1463,8 @@ nav.nav-open .hamburger span:nth-child(3) {
 }
 
 /* ── RESPONSIVE ── */
+/* Las ampliaciones por ancho conservan el límite exacto de las reglas anteriores.
+   Las consultas táctiles y de movimiento son independientes del ancho. */
 @media not all and (max-width: 480px) {
     nav .logo { font-size: 15px; }
     nav .logo img { height: 44px; }
@@ -1488,6 +1491,7 @@ nav.nav-open .hamburger span:nth-child(3) {
     .tabla-mesas { font-size: 15px; }
     .footer-social { gap: var(--espacio-14); }
     .form-preguntas { min-width: 300px; width: auto; }
+    .carrusel-item img, .equipo-iniciales { width: 170px; height: 170px; }
 }
 
 @media not all and (max-width: 900px) {
@@ -1546,12 +1550,6 @@ nav.nav-open .hamburger span:nth-child(3) {
     nav ul li a {
         display: block;
         padding: 8px 4px;
-    }
-
-    .carrusel-item img,
-    .equipo-iniciales {
-        width: 130px;
-        height: 130px;
     }
 
     .contact-links {
