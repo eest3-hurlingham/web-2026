@@ -1997,3 +1997,12 @@ nav.nav-open .hamburger span:nth-child(3) {
 .expo-primaria img {
     aspect-ratio: auto;
 }
+
+/* Posición de retratos y contenedor de mesas de examen. */
+.carrusel-inner img.equipo-foto--carolina { object-position: center 20%; }
+.carrusel-inner img.equipo-foto--melina { object-position: center 25%; }
+.tabla-mesas-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}

@@ -7,13 +7,7 @@
     <link rel="canonical" href="https://tecnica3hurlingham.edu.ar/">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" sizes="128x128" href="favicon.png">
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  window.va('beforeSend', function (event) {
-    try { if (localStorage.getItem('va-disable')) return null; } catch (e) {}
-    return event;
-  });
-</script>
+<script src="analytics.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body id="inicio" class="portada-animada">
@@ -358,7 +352,7 @@
     <div class="carrusel">
         <div class="carrusel-inner" id="equipo-paneles" role="region" aria-label="Autoridades de la escuela">
             <div class="carrusel-item">
-                <img src="images/Carolina.jpeg" alt="Carolina Monzón" style="object-position: center 20%;">
+                <img src="images/Carolina.jpeg" alt="Carolina Monzón" class="equipo-foto--carolina">
                 <h3>Carolina Monzón</h3>
                 <p>Directora</p>
             </div>
@@ -373,7 +367,7 @@
                 <p>Vicedirectora</p>
             </div>
             <div class="carrusel-item">
-                <img src="images/Melina.jpeg" alt="Melina Barro Salmerón" style="object-position: center 25%;">
+                <img src="images/Melina.jpeg" alt="Melina Barro Salmerón" class="equipo-foto--melina">
                 <h3>Melina Barro Salmerón</h3>
                 <p>Jefa de Área</p>
             </div>
