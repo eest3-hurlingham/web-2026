@@ -1858,8 +1858,8 @@ nav.nav-open .hamburger span:nth-child(3) {
 /* Plan de estudios abierto, adaptable por año. */
 .curricula-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--espacio-24);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-20);
     margin-top: 28px;
     align-items: start;
 }
@@ -1871,7 +1871,7 @@ nav.nav-open .hamburger span:nth-child(3) {
     overflow: clip;
 }
 .curricula-cabecera {
-    padding: 22px 24px;
+    padding: 20px 18px;
     background: var(--color-azul-profundo);
     color: #fff;
 }
@@ -1886,7 +1886,7 @@ nav.nav-open .hamburger span:nth-child(3) {
     line-height: 1.5;
 }
 .curricula-materias th, .curricula-materias td {
-    padding: 11px 16px;
+    padding: 11px 12px;
     border-bottom: 1px solid #e9eff4;
     overflow-wrap: anywhere;
 }
@@ -1913,10 +1913,11 @@ nav.nav-open .hamburger span:nth-child(3) {
     clip-path: inset(50%);
     white-space: nowrap;
 }
-@media (max-width: 700px) {
-    .curricula-grid { grid-template-columns: minmax(0, 1fr); gap: var(--espacio-20); }
-    .curricula-cabecera { padding: 20px 18px; }
-    .curricula-materias th, .curricula-materias td { padding-left: 12px; padding-right: 12px; }
+/* Ampliación del plan de estudios en pantallas mayores. */
+@media not all and (max-width: 700px) {
+    .curricula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio-24); }
+    .curricula-cabecera { padding: 22px 24px; }
+    .curricula-materias th, .curricula-materias td { padding-left: 16px; padding-right: 16px; }
 }
 
 /* Expo Técnica 2026 */
@@ -2013,7 +2014,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 
 .expo-fotos {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 0.75rem;
 }
 
@@ -2026,9 +2027,9 @@ nav.nav-open .hamburger span:nth-child(3) {
     object-fit: cover;
 }
 
-@media (max-width: 600px) {
+@media not all and (max-width: 600px) {
     .expo-fotos {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2089,8 +2090,9 @@ nav :is(a, button, summary):focus-visible {
 button.control-movimiento {
     position: absolute;
     z-index: 1;
-    right: 8px;
-    top: 8px;
+    bottom: 12px;
+    right: 12px;
+    top: auto;
     width: 36px;
     height: 36px;
     min-width: 36px;
@@ -2109,8 +2111,6 @@ button.control-movimiento {
     cursor: pointer;
 }
 button.control-movimiento[hidden] { display: none; }
-button.control-movimiento--hero,
-button.control-movimiento--equipo { top: auto; bottom: 12px; right: 12px; }
 .carrusel-inner--reproduciendo { scroll-snap-type: none; }
 .control-movimiento span {
     width: 10px;
