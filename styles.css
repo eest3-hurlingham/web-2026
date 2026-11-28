@@ -1,6 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
 
+/*
+ * Organización de estilos
+ * 1. Variables y estilos base
+ * 2. Navegación, portada y componentes de contenido
+ * 3. Contacto, descargas, prácticas y pie de página
+ * 4. Adaptaciones responsive e interacción
+ * 5. Ilustración tecnológica, currículo y Expo Técnica
+ * 6. Mejoras progresivas y controles de movimiento
+ * Mantener el orden de cascada y las consultas por capacidad del dispositivo.
+ */
+
 /* Variables de la identidad visual existente. No alteran los valores. */
 :root {
     --color-azul-profundo: #193568;
@@ -48,7 +59,7 @@ body {
     color: #333;
 }
 
-/* ── NAVBAR ── */
+/* ── NAVEGACIÓN ── */
 nav {
     display: flex;
     justify-content: space-between;
@@ -1003,7 +1014,7 @@ details.flotante[open] > summary::after,
     font-weight: 600;
 }
 
-/* ── CARRUSEL ── */
+/* ── CARRUSEL DEL EQUIPO ── */
 .carrusel {
     max-width: 100%;
     overflow: hidden;
