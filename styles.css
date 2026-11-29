@@ -288,7 +288,7 @@ h2:not(.competencias-titulo) {
 }
 
 .service-card {
-    background: rgba(73, 132, 177, 0.6);
+    background: #416f94;
     border-radius: var(--radio-18);
     padding: 25px;
     text-align: center;
@@ -313,7 +313,7 @@ h2:not(.competencias-titulo) {
 }
 
 .service-card p {
-    color: rgba(255, 255, 255, 0.92);
+    color: #fff;
     margin: 0;
 }
 
@@ -1133,13 +1133,13 @@ details.flotante[open] > summary::after,
 }
 
 .carrusel-item h3 {
-    color: var(--color-azul-titulos);
+    color: var(--color-azul-intermedio);
     margin: 12px 0 4px;
     font-size: 17px;
 }
 
 .carrusel-item p {
-    color: #777;
+    color: #666;
     font-size: 13px;
     margin: 0;
 }
@@ -1399,7 +1399,7 @@ footer p {
 .footer-copy {
     margin-top: 22px;
     font-size: 13px;
-    opacity: 0.65;
+    opacity: 0.95;
 }
 
 /* ── FORMULARIO EN CONTACTO ── */

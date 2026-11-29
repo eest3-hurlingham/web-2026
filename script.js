@@ -350,8 +350,10 @@
                 observador.unobserve(entrada.target);
                 if (reducirMovimiento.matches) return;
 
+                // Mantener el contraste de los textos durante la entrada de estos componentes.
+                const conservarContraste = entrada.target.matches('.service-card, .carrusel');
                 const animacion = entrada.target.animate([
-                    { opacity: 0, translate: '0 18px' },
+                    { opacity: conservarContraste ? 1 : 0, translate: '0 18px' },
                     { opacity: 1, translate: '0 0' }
                 ], {
                     duration: 650,
