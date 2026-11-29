@@ -1560,7 +1560,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 }
 
 @media (max-width: 768px) {
-    nav.nav-enhanced .hamburger {
+    :is(.nav-preparada nav, nav.nav-enhanced) .hamburger {
         display: flex;
     }
 
@@ -1575,7 +1575,7 @@ nav.nav-open .hamburger span:nth-child(3) {
         order: 3;
     }
 
-    nav.nav-enhanced:not(.nav-open) > ul {
+    :is(.nav-preparada nav, nav.nav-enhanced):not(.nav-open) > ul {
         display: none;
     }
 
@@ -2112,7 +2112,7 @@ nav.nav-open .hamburger span:nth-child(3) {
 
 /* Navegación disponible sin JavaScript y foco perceptible con teclado. */
 @media (max-width: 768px) {
-    nav:not(.nav-enhanced) { position: static; }
+    html:not(.nav-preparada) nav:not(.nav-enhanced) { position: static; }
 }
 
 nav :is(a, button, summary):focus-visible {
