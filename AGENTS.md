@@ -13,6 +13,7 @@ Mantener y mejorar la web institucional existente sin alterar su identidad visua
 7. KISS: soluciones simples, legibles y mantenibles, sin abstracciones prematuras.
 8. CSS modular: variables CSS para colores, tipografía, espaciado, radios y sombras; componentes consistentes; Grid y Flexbox nativos.
 9. Rendimiento y SEO: imágenes dimensionadas y optimizadas, carga diferida fuera del primer viewport, evitar saltos de diseño; preservar canonical, sitemap, robots, rutas y metadatos.
+   - Preferir WebP cuando reduzca peso sin deteriorar legibilidad o identidad; conservar originales, usar dimensiones reales y variantes ajustadas al tamaño de uso. Priorizar el recurso LCP y evitar cargar bibliotecas completas para unos pocos iconos; documentar licencias.
 10. Progressive Enhancement: contenido y navegación esenciales utilizables sin JavaScript; JS añade mejoras sin ocultar contenido imprescindible.
 
 ## Restricciones

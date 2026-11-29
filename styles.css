@@ -84,6 +84,7 @@ nav .logo {
 }
 
 nav .logo img {
+    width: auto;
     height: 32px;
     border-radius: var(--radio-8);
     object-fit: cover;
@@ -171,7 +172,7 @@ nav details ul li a:hover {
 /* ── HERO ── */
 .hero {
     background: linear-gradient(160deg, rgba(15, 45, 100, 0.78), rgba(40, 110, 175, 0.68)),
-        url("logot3.png");
+        url("logot3.webp");
     background-size: cover;
     background-position: center;
     padding: 70px 20px;
@@ -1796,7 +1797,7 @@ nav.nav-open .hamburger span:nth-child(3) {
     align-items: center;
     gap: 16px;
     padding: 48px 24px 32px;
-    background: linear-gradient(160deg, rgba(15, 45, 100, 0.78), rgba(40, 110, 175, 0.68)), url("logot3.png");
+    background: linear-gradient(160deg, rgba(15, 45, 100, 0.78), rgba(40, 110, 175, 0.68)), url("logot3.webp");
     background-size: cover;
     background-position: center;
     text-align: center;
