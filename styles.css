@@ -364,6 +364,42 @@ h2:not(.competencias-titulo) {
     color: #25354a;
 }
 
+/* Destaca el aviso del sorteo en el carrusel de escritorio. */
+@media (width > 768px) and (not ((hover: none) and (pointer: coarse))) {
+    .aviso--sorteo {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+        gap: clamp(1.5rem, 5vw, 4rem);
+        padding: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem);
+        background: linear-gradient(110deg, var(--color-azul-profundo) 45%, var(--color-azul-intermedio));
+        color: #fff;
+    }
+
+    .aviso.aviso--sorteo h3 {
+        max-width: 14ch;
+        color: inherit;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    .aviso-sorteo-fecha {
+        margin: 1.35rem 0 0.85rem;
+        padding-inline-start: 0.9rem;
+        border-inline-start: 3px solid #f4c875;
+        font-size: 1.125rem;
+    }
+
+    .aviso-sorteo-hora {
+        display: block;
+        color: #f4c875;
+        font-size: 1.4rem;
+    }
+
+    .aviso--sorteo .aviso-placa {
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 30%), 0 12px 24px rgb(0 0 0 / 24%);
+    }
+}
+
 .aviso h3 {
     margin: 0;
     color: var(--color-azul-profundo);
@@ -604,18 +640,16 @@ details.flotante[open] > summary::after,
     }
 }
 
+.avisos-carrusel {
+    position: relative;
+}
+
 .avisos-controles {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(0.4rem, 2vw, 0.85rem);
-    width: fit-content;
-    max-width: 100%;
-    margin: 1rem auto 0;
-    padding: 0.35rem;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: var(--radio-pildora);
-    background: rgba(9, 28, 57, 0.32);
+    min-height: 3.5rem;
+    padding-top: 0.25rem;
 }
 
 .avisos-controles button {
@@ -630,20 +664,35 @@ details.flotante[open] > summary::after,
 
 .avisos-controles .aviso-anterior,
 .avisos-controles .aviso-siguiente {
+    position: absolute;
+    z-index: 1;
+    top: calc((100% - 3.5rem) / 2);
     display: grid;
-    flex: 0 0 44px;
     width: 44px;
     padding: 0;
     place-items: center;
-    border-color: rgba(255, 255, 255, 0.46);
-    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-50%);
+}
+
+.aviso-anterior {
+    inset-inline-start: -3rem;
+}
+
+.aviso-siguiente {
+    inset-inline-end: -3rem;
+}
+
+@media (width > 768px) and (not ((hover: none) and (pointer: coarse))) {
+    #avisos {
+        padding-inline: 3rem;
+    }
 }
 
 .aviso-anterior::before,
 .aviso-siguiente::before {
     content: "";
-    width: 9px;
-    height: 9px;
+    width: 13px;
+    height: 13px;
     border-top: 2px solid currentColor;
     border-right: 2px solid currentColor;
     transform: translateX(-2px) rotate(45deg);
@@ -663,8 +712,36 @@ details.flotante[open] > summary::after,
 }
 
 .avisos-estado {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.avisos-posiciones {
+    display: flex;
+    gap: 0.2rem;
+}
+
+.avisos-controles .aviso-posicion {
+    display: grid;
+    width: 2.25rem;
+    padding: 0;
+    place-items: center;
+}
+
+.aviso-posicion::before {
+    content: "";
+    width: 1.55rem;
+    height: 3px;
+    border-radius: var(--radio-pildora);
+    background: #a9c8e4;
+}
+
+.aviso-posicion[aria-current="true"]::before {
+    height: 5px;
+    background: #fff;
 }
 
 .avisos-centro {
@@ -1674,10 +1751,6 @@ nav.nav-open .hamburger span:nth-child(3) {
         margin-bottom: 0.75rem;
     }
 
-    .avisos-controles {
-        margin-top: 0.65rem;
-    }
-
     .avisos-paneles[data-carrusel] {
         position: relative;
         grid-auto-flow: column;
@@ -1744,6 +1817,15 @@ nav.nav-open .hamburger span:nth-child(3) {
         margin-inline: auto;
     }
 
+    .avisos-paneles[data-carrusel] .aviso-placa--completa.aviso-placa--sorteo {
+        height: auto;
+    }
+
+    .avisos-paneles[data-carrusel] .aviso-placa--sorteo img {
+        width: min(100%, 210px);
+        max-height: none;
+    }
+
     .avisos-paneles:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 3px;
@@ -1753,10 +1835,6 @@ nav.nav-open .hamburger span:nth-child(3) {
     .avisos-controles .aviso-siguiente,
     .avisos-controles .aviso-pausa {
         display: none;
-    }
-
-    .avisos-centro {
-        padding: 0.3rem 0.65rem;
     }
 
     .carrusel-inner {
@@ -1802,14 +1880,12 @@ nav.nav-open .hamburger span:nth-child(3) {
 @media (prefers-reduced-motion: no-preference) {
     .portada-animada .historia img,
     .portada-animada .carrusel-item img,
-    .portada-animada .equipo-iniciales,
-    .portada-animada .avisos-controles button {
+    .portada-animada .equipo-iniciales {
         transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
     }
 
-    .portada-animada .avisos-controles button:focus-visible {
-        transform: translateY(-2px);
-        box-shadow: var(--sombra-elevada);
+    .portada-animada .avisos-controles button {
+        transition: background-color 220ms ease;
     }
 }
 
@@ -1823,13 +1899,7 @@ nav.nav-open .hamburger span:nth-child(3) {
     .portada-animada .carrusel-item:hover .equipo-iniciales {
         transform: scale(1.04);
         box-shadow: 0 9px 24px rgba(25, 53, 104, 0.2);
-    }
-
-    .portada-animada .avisos-controles button:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--sombra-elevada);
-    }
-}
+    }}
 
 /* Ilustración tecnológica de la portada. */
 .hero--ilustrada {
