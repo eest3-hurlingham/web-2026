@@ -364,13 +364,39 @@ h2:not(.competencias-titulo) {
     color: #25354a;
 }
 
-/* Keep the text and portrait poster together on wide screens. */
+/* Destaca el aviso del sorteo en el carrusel de escritorio. */
 @media (width > 768px) and (not ((hover: none) and (pointer: coarse))) {
-    .aviso:has(> .aviso-placa--sorteo) {
-        grid-template-columns: minmax(0, max-content) minmax(0, 18rem);
-        justify-content: center;
-        gap: clamp(1.25rem, 3vw, 2rem);
-        padding: 1.5rem;
+    .aviso--sorteo {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+        gap: clamp(1.5rem, 5vw, 4rem);
+        padding: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem);
+        background: linear-gradient(110deg, var(--color-azul-profundo) 45%, var(--color-azul-intermedio));
+        color: #fff;
+    }
+
+    .aviso--sorteo h3 {
+        max-width: 14ch;
+        color: inherit;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    .aviso-sorteo-fecha {
+        margin: 1.35rem 0 0.85rem;
+        padding-inline-start: 0.9rem;
+        border-inline-start: 3px solid #f4c875;
+        font-size: 1.125rem;
+    }
+
+    .aviso-sorteo-hora {
+        display: block;
+        color: #f4c875;
+        font-size: 1.4rem;
+    }
+
+    .aviso--sorteo .aviso-placa {
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 30%), 0 12px 24px rgb(0 0 0 / 24%);
     }
 }
 
