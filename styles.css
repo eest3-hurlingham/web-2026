@@ -1744,6 +1744,15 @@ nav.nav-open .hamburger span:nth-child(3) {
         margin-inline: auto;
     }
 
+    .avisos-paneles[data-carrusel] .aviso-placa--completa.aviso-placa--sorteo {
+        height: auto;
+    }
+
+    .avisos-paneles[data-carrusel] .aviso-placa--sorteo img {
+        width: min(100%, 210px);
+        max-height: none;
+    }
+
     .avisos-paneles:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 3px;
