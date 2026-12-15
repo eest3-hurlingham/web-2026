@@ -374,7 +374,7 @@ h2:not(.competencias-titulo) {
         color: #fff;
     }
 
-    .aviso--sorteo h3 {
+    .aviso.aviso--sorteo h3 {
         max-width: 14ch;
         color: inherit;
         font-size: clamp(2rem, 4vw, 3.4rem);
