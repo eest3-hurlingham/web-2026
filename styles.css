@@ -364,6 +364,16 @@ h2:not(.competencias-titulo) {
     color: #25354a;
 }
 
+/* Keep the text and portrait poster together on wide screens. */
+@media (width > 768px) and (not ((hover: none) and (pointer: coarse))) {
+    .aviso:has(> .aviso-placa--sorteo) {
+        grid-template-columns: minmax(0, max-content) minmax(0, 18rem);
+        justify-content: center;
+        gap: clamp(1.25rem, 3vw, 2rem);
+        padding: 1.5rem;
+    }
+}
+
 .aviso h3 {
     margin: 0;
     color: var(--color-azul-profundo);
