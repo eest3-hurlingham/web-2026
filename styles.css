@@ -640,18 +640,16 @@ details.flotante[open] > summary::after,
     }
 }
 
+.avisos-carrusel {
+    position: relative;
+}
+
 .avisos-controles {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(0.4rem, 2vw, 0.85rem);
-    width: fit-content;
-    max-width: 100%;
-    margin: 1rem auto 0;
-    padding: 0.35rem;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: var(--radio-pildora);
-    background: rgba(9, 28, 57, 0.32);
+    min-height: 3.5rem;
+    padding-top: 0.25rem;
 }
 
 .avisos-controles button {
@@ -666,20 +664,35 @@ details.flotante[open] > summary::after,
 
 .avisos-controles .aviso-anterior,
 .avisos-controles .aviso-siguiente {
+    position: absolute;
+    z-index: 1;
+    top: calc((100% - 3.5rem) / 2);
     display: grid;
-    flex: 0 0 44px;
     width: 44px;
     padding: 0;
     place-items: center;
-    border-color: rgba(255, 255, 255, 0.46);
-    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-50%);
+}
+
+.aviso-anterior {
+    inset-inline-start: -3rem;
+}
+
+.aviso-siguiente {
+    inset-inline-end: -3rem;
+}
+
+@media (width > 768px) and (not ((hover: none) and (pointer: coarse))) {
+    #avisos {
+        padding-inline: 3rem;
+    }
 }
 
 .aviso-anterior::before,
 .aviso-siguiente::before {
     content: "";
-    width: 9px;
-    height: 9px;
+    width: 13px;
+    height: 13px;
     border-top: 2px solid currentColor;
     border-right: 2px solid currentColor;
     transform: translateX(-2px) rotate(45deg);
@@ -699,8 +712,36 @@ details.flotante[open] > summary::after,
 }
 
 .avisos-estado {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.avisos-posiciones {
+    display: flex;
+    gap: 0.2rem;
+}
+
+.avisos-controles .aviso-posicion {
+    display: grid;
+    width: 2.25rem;
+    padding: 0;
+    place-items: center;
+}
+
+.aviso-posicion::before {
+    content: "";
+    width: 1.55rem;
+    height: 3px;
+    border-radius: var(--radio-pildora);
+    background: #a9c8e4;
+}
+
+.aviso-posicion[aria-current="true"]::before {
+    height: 5px;
+    background: #fff;
 }
 
 .avisos-centro {
@@ -1710,10 +1751,6 @@ nav.nav-open .hamburger span:nth-child(3) {
         margin-bottom: 0.75rem;
     }
 
-    .avisos-controles {
-        margin-top: 0.65rem;
-    }
-
     .avisos-paneles[data-carrusel] {
         position: relative;
         grid-auto-flow: column;
@@ -1798,10 +1835,6 @@ nav.nav-open .hamburger span:nth-child(3) {
     .avisos-controles .aviso-siguiente,
     .avisos-controles .aviso-pausa {
         display: none;
-    }
-
-    .avisos-centro {
-        padding: 0.3rem 0.65rem;
     }
 
     .carrusel-inner {

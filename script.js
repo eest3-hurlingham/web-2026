@@ -179,14 +179,28 @@
         if (!contenedor) return;
         const paneles = [...contenedor.querySelectorAll('.aviso')];
         const controles = avisos.querySelector('.avisos-controles');
+        const posiciones = controles?.querySelector('.avisos-posiciones');
         const estado = avisos.querySelector('.avisos-estado');
         const pausa = avisos.querySelector('.aviso-pausa');
         const botonAnterior = controles?.querySelector('.aviso-anterior');
         const botonSiguiente = controles?.querySelector('.aviso-siguiente');
-        if (!paneles.length || !estado || !pausa || !botonAnterior || !botonSiguiente ||
+        if (!paneles.length || !posiciones || !estado || !pausa || !botonAnterior || !botonSiguiente ||
             paneles.some((panel) => !panel.querySelector('h3'))) return;
         const movil = window.matchMedia(CONSULTA_TACTIL);
         const movimientoReducido = window.matchMedia(CONSULTA_MOVIMIENTO_REDUCIDO);
+        const indicadores = paneles.map((panel, indice) => {
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'aviso-posicion';
+            boton.setAttribute('aria-controls', contenedor.id);
+            boton.setAttribute('aria-label', `Aviso ${indice + 1}: ${panel.querySelector('h3').textContent}`);
+            boton.addEventListener('click', () => {
+                mostrar(indice);
+                if (movil.matches) contenedor.scrollLeft = panel.offsetLeft;
+            });
+            return boton;
+        });
+        posiciones.append(...indicadores);
         const titulo = document.createElement('span');
         titulo.className = 'avisos-estado-titulo';
         let actual = 0;
@@ -202,6 +216,9 @@
             actual = (indice + paneles.length) % paneles.length;
             paneles.forEach((panel, posicion) => {
                 panel.hidden = !movil.matches && posicion !== actual;
+            });
+            indicadores.forEach((boton, posicion) => {
+                boton.setAttribute('aria-current', String(posicion === actual));
             });
             titulo.textContent = paneles[actual].querySelector('h3').textContent;
             estado.replaceChildren(`${actual + 1} / ${paneles.length} `, titulo);
