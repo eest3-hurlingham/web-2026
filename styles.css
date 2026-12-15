@@ -1880,14 +1880,12 @@ nav.nav-open .hamburger span:nth-child(3) {
 @media (prefers-reduced-motion: no-preference) {
     .portada-animada .historia img,
     .portada-animada .carrusel-item img,
-    .portada-animada .equipo-iniciales,
-    .portada-animada .avisos-controles button {
+    .portada-animada .equipo-iniciales {
         transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
     }
 
-    .portada-animada .avisos-controles button:focus-visible {
-        transform: translateY(-2px);
-        box-shadow: var(--sombra-elevada);
+    .portada-animada .avisos-controles button {
+        transition: background-color 220ms ease;
     }
 }
 
@@ -1901,13 +1899,7 @@ nav.nav-open .hamburger span:nth-child(3) {
     .portada-animada .carrusel-item:hover .equipo-iniciales {
         transform: scale(1.04);
         box-shadow: 0 9px 24px rgba(25, 53, 104, 0.2);
-    }
-
-    .portada-animada .avisos-controles button:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--sombra-elevada);
-    }
-}
+    }}
 
 /* Ilustración tecnológica de la portada. */
 .hero--ilustrada {
