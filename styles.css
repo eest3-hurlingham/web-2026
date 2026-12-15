@@ -364,6 +364,42 @@ h2:not(.competencias-titulo) {
     color: #25354a;
 }
 
+/* Destaca el aviso del sorteo en el carrusel de escritorio. */
+@media (width > 768px) and (not ((hover: none) and (pointer: coarse))) {
+    .aviso--sorteo {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+        gap: clamp(1.5rem, 5vw, 4rem);
+        padding: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem);
+        background: linear-gradient(110deg, var(--color-azul-profundo) 45%, var(--color-azul-intermedio));
+        color: #fff;
+    }
+
+    .aviso.aviso--sorteo h3 {
+        max-width: 14ch;
+        color: inherit;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    .aviso-sorteo-fecha {
+        margin: 1.35rem 0 0.85rem;
+        padding-inline-start: 0.9rem;
+        border-inline-start: 3px solid #f4c875;
+        font-size: 1.125rem;
+    }
+
+    .aviso-sorteo-hora {
+        display: block;
+        color: #f4c875;
+        font-size: 1.4rem;
+    }
+
+    .aviso--sorteo .aviso-placa {
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 30%), 0 12px 24px rgb(0 0 0 / 24%);
+    }
+}
+
 .aviso h3 {
     margin: 0;
     color: var(--color-azul-profundo);
@@ -1742,6 +1778,15 @@ nav.nav-open .hamburger span:nth-child(3) {
         max-width: 100%;
         max-height: 100%;
         margin-inline: auto;
+    }
+
+    .avisos-paneles[data-carrusel] .aviso-placa--completa.aviso-placa--sorteo {
+        height: auto;
+    }
+
+    .avisos-paneles[data-carrusel] .aviso-placa--sorteo img {
+        width: min(100%, 210px);
+        max-height: none;
     }
 
     .avisos-paneles:focus-visible {
